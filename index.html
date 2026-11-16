@@ -9,7 +9,11 @@
         /* ページに共通でかかるスタイル */
         .container {
             max-width: 95%;
-            margin: 0 auto 0 auto;
+            margin: 100px auto 0 auto;
+        }
+
+        .text-color {
+            color: #E6DED4;
         }
 
         /* header関連のスタイル */
@@ -17,11 +21,15 @@
             background-color: #4A3629;
             display: flex;
             justify-content: space-between;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            left: 0;
         }
+
         .shop-logo {
             text-align: left;
             font-size: larger;
-            color: #E6DED4;
             padding: 1rem 0 1rem 1rem;
         }
         .header-nav {
@@ -32,7 +40,6 @@
         }
 
         .header-link {
-            color: #E6DED4;
             text-decoration: none;
         }
 
@@ -43,31 +50,44 @@
         }
 
         /* 内容にかかわるスタイル */
+        .top-img {
+            width: calc(100% + 20px);
+            height: calc(100% + 20px);
+            position: fixed;
+            inset: 0;
+            object-fit: cover;
+            z-index: -1;
+            filter: blur(5px);
+            -webkit-filter: blur(5px);
+            margin: -10px;
+        }
+
     </style>
 </head>
 <body>
     <!-- ヘッダー -->
     <header class="header">
         <!-- ロゴは画像でもいい -->
-        <p class="shop-logo">ドドール</p>
+        <p class="shop-logo text-color">ドドール</p>
 
         <!-- リンクをヘッダーに並べる -->
         <div class="header-nav">
-            <a href="" class="header-link">メニュー</a>
-            <a href="">お店のこだわり</a>
-            <a href="">イベント</a>
-            <a href="">お店の案内</a>
+            <a href="menu.html" class="header-link text-color">メニュー</a>
+            <a href="store-commitment.html" class="header-link text-color">お店のこだわり</a>
+            <a href="" class="header-link text-color">イベント</a>
+            <a href="" class="header-link text-color">お店の案内</a>
         </div>
     </header>
     <!-- ここから内容 -->
     <section class="top-img">
-        <img src="" alt="">
+        <div class="blur-top-img"></div>
+        <img src="img/top/cafe-atmo.jpg" alt="カフェの店内" class="top-img">
     </section>
-    <div class="container">
-        <h1>トップページ</h1>
+    <section class="container">
+        <h1 class="text-color">トップページ</h1>
         <div>
             
         </div>
-    </div>
+    </section>
 </body>
 </html>
