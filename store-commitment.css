@@ -12,21 +12,19 @@ html {
     margin: 0;
 }
 
-
 body {
     background-color: var(--base-color);
 }
 
 h1 {
     text-align: center;
-    color: var(--accent-color);
-    margin: 30px;
-    margin-bottom: 0;
+    color: var(--main-color);
+    margin-bottom: 30px;
+    margin: 0;
 }
 
 h2 {
     color: var(--main-color);
-
 }
 
 h3 {
@@ -58,7 +56,7 @@ span {
     margin-bottom: 60px;
     padding: 30px;
     border-radius: 8px;
-    box-shadow: 0 4px 12px rgba(74, 54, 41, 0.05);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
 
 .odd-image {
@@ -89,11 +87,6 @@ span {
         text-shadow: 1px 1px 0px #D3D3D3;
 }
 
-
-
-
-
-
 .even-item {
     background-color: var(--sub-color);
     display: flex;
@@ -105,9 +98,8 @@ span {
     margin-bottom: 60px;
     padding: 30px;
     border-radius: 8px;
-    box-shadow: 0 4px 12px rgba(74, 54, 41, 0.05);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
-
 
 .even-image {
     flex: 1;
@@ -124,4 +116,8 @@ span {
     border-right: 2px solid var(--accent-color);
     padding-right: 10px;
     padding-left: 10px;
+}
+
+.header span {
+    color: var(--accent-color);
 }
