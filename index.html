@@ -8,8 +8,8 @@
     <style>
         /* ページに共通でかかるスタイル */
         .container {
-            max-width: 80%;
-            margin: 100px auto 0 auto;
+            max-width: 100%;
+            margin: 100px 0 auto;
         }
 
         .text-color {
@@ -63,6 +63,29 @@
         }
 
         /* 内容にかかわるスタイル */
+        :root {
+            --header-height: 60px;
+        }
+        body {
+            overflow: hidden;
+        }
+        .header {
+            height: var(--header-height);
+        }
+        .container {
+            height: calc(100dvh - var(--header-height));
+            overflow-y: scroll;
+            scroll-snap-type: y mandatory;
+            scroll-behavior: smooth;
+        }
+        .section {
+            scroll-snap-align: start;
+            scroll-snap-stop: always;
+            height: calc(100dvh - var(--header-height));
+            padding-left: 10%;
+            padding-right: 10%;
+        }
+
         .top-img {
             width: calc(100% + 20px);
             height: calc(100% + 20px);
@@ -156,7 +179,8 @@
         }
 
         .link-container {
-            height: 100vh;
+            height: 90vh;
+            padding-top: 30px;
         }
 
         /* カルーセル ※人が作ったもの */
@@ -182,16 +206,11 @@
             animation: cs-loop-scroll 20s linear infinite;
         }
 
-        /* ▼ 読者への配慮（ホバー時に一時停止する機能） ▼ */
-        .cs-loop-slider-track:hover {
-            animation-play-state: paused;
-        }
-
         /* =========================================
         3. 各スライドのサイズ設定
         ========================================= */
         .cs-loop-slide {
-            width: 240px;
+            width: 360px;
             border-radius: 12px;
             overflow: hidden;
             box-shadow: 0 4px 12px rgba(0,0,0,0.05);
@@ -243,7 +262,7 @@
         <img src="img/top/cafe-atmo.jpg" alt="カフェの店内" class="top-img">
     </section>
     <section class="container">
-        <div class="top-text-container">
+        <div class="top-text-container section">
             <p class="top-heading text-color">安らぎのひと時を</p>
             <div class="scroll-container">
                 <p class="text-color scroll-text">scroll</p>
@@ -251,7 +270,7 @@
             </div>
         </div>
 
-        <div class="link-container">
+        <div class="link-container section">
             <p class="link-heading">Menu</p>
             <div class="flex link-content">
                 <div>
@@ -263,6 +282,7 @@
             </div>
             <div class="slide-show-container">
                 <p class="content-text text-center">Show example</p>
+                <!-- カルーセル -->
                 <div class="cs-loop-slider-wrapper">
                     <div class="cs-loop-slider-track">    
                         <div class="cs-loop-slide"><img src="img/107054010.jpg" alt="画像1"></div>
@@ -270,15 +290,41 @@
                         <div class="cs-loop-slide"><img src="img/top/cafe-food.png" alt="画像1"></div>
                     </div>
                 </div>
-                <div class="slide-show">
-                    
+            </div>
+        </div>
+        <div class="link-container section">
+            <p class="link-heading">Commitment</p>
+            <div class="flex link-content">
+                <div>
+                    <p class="content-text">当店のこだわり</p>
+                </div>
+                <div class="btn-container">
+                    <a href="./store-commitment.html" class="nav-link-btn"><span class="btn-pin"></span><span class="nav-link-text">こだわりはこちら</span></a>
                 </div>
             </div>
-
         </div>
-            <p class="link-heading">Commitment</p>
+        <div class="link-container section">
             <p class="link-heading">Event</p>
+            <div class="flex link-content">
+                <div>
+                    <p class="content-text">当店では多様なイベントを開催しております。ぜひご覧ください。</p>
+                </div>
+                <div class="btn-container">
+                <a href="./store-commitment.html" class="nav-link-btn"><span class="btn-pin"></span><span class="nav-link-text">イベントはこちら</span></a>
+                </div>
+            </div>
+        </div>
+        <div class="link-container section">
             <p class="link-heading">Guidance</p>
+            <div class="flex link-content">
+                <div>
+                    <p class="content-text">あんない</p>
+                </div>
+                <div class="btn-container">
+                <a href="./store-commitment.html" class="nav-link-btn"><span class="btn-pin"></span><span class="nav-link-text">案内はこちら</span></a>
+                </div>
+            </div>
+        </div>
     </section>
 </body>
 </html>
