@@ -8,12 +8,25 @@
     <style>
         /* ページに共通でかかるスタイル */
         .container {
-            max-width: 95%;
+            max-width: 80%;
             margin: 100px auto 0 auto;
         }
 
         .text-color {
             color: #E6DED4;
+        }
+
+        p {
+            font-family: serif;
+        }
+
+        /* 汎用スタイル */
+        .flex {
+            display: flex;
+        }
+
+        .text-center {
+            text-align: center;
         }
 
         /* header関連のスタイル */
@@ -59,7 +72,154 @@
             z-index: -1;
             filter: blur(5px);
             -webkit-filter: blur(5px);
+            filter: brightness(65%);
+            -webkit-filter: brightness(65%);
             margin: -10px;
+        }
+
+        .top-text-container {
+            min-height: 100vh;
+            flex-direction: column;
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            margin: 0 auto;
+        }       
+
+        .scroll-container {
+            margin-top: 20vh;
+        }
+
+        .scroll-text {
+            font-size: 20px;
+        }
+
+        .top-heading {
+            font-size: 24px;
+        }
+
+        .chevron-down {
+            transform: rotate(90deg);
+            font-size: 20px;
+        }
+
+        .btn-container {
+            margin: 10rem 0;
+            position: relative;
+        }
+
+        .nav-link-btn {
+            padding: 130px 100px;
+            text-decoration: none;
+            background-color: #E6DED4;
+            position: relative;
+            z-index: 1;
+            box-shadow: 7px 7px 3px gray;
+        }
+
+        .nav-link-btn:hover {
+            color: blue;
+            background-color: antiquewhite;
+        }
+
+        .btn-pin {
+            width: 30px;
+            height: 30px;
+            left: 45%;
+            top: 10%;
+            border-radius: 100%;
+            background-color: red;
+            position: absolute;
+            box-shadow: 2px 5px 0 #ca1c30;
+            z-index: 2;
+        }
+
+        .link-heading {
+            font-size: 28px;
+            color: #E6DED4;
+            border-bottom: 1px solid #E6DED4;
+            width: 100%;
+            font-weight: bold;
+        }    
+
+        .link-content {
+            align-items: center;
+            justify-content: space-between;
+            gap: 6rem;
+        }
+
+        .content-text {
+            font-size: 20px;
+            color: #E6DED4;
+        }
+
+        .link-container {
+            height: 100vh;
+        }
+
+        /* カルーセル ※人が作ったもの */
+        /* =========================================
+        1. スライダー全体のラッパー
+        ========================================= */
+        .cs-loop-slider-wrapper {
+            width: 100%;
+            overflow: hidden;
+            padding: 32px 0;
+            margin-bottom: 2em;
+        }
+
+        /* =========================================
+        2. 動くトラック本体（Flexboxとアニメーション）
+        ========================================= */
+        .cs-loop-slider-track {
+            display: flex;
+            gap: 24px;
+            width: max-content;
+            
+            /* ▼ 20秒かけて一定の速度（linear）で無限に動かす ▼ */
+            animation: cs-loop-scroll 20s linear infinite;
+        }
+
+        /* ▼ 読者への配慮（ホバー時に一時停止する機能） ▼ */
+        .cs-loop-slider-track:hover {
+            animation-play-state: paused;
+        }
+
+        /* =========================================
+        3. 各スライドのサイズ設定
+        ========================================= */
+        .cs-loop-slide {
+            width: 240px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            background-color: #ffffff;
+        }
+
+        .cs-loop-slide img {
+            width: 100%;
+            height: auto;
+            display: block;
+            aspect-ratio: 4 / 3;
+            object-fit: cover;
+        }
+
+        /* =========================================
+        4. シームレスループのための移動計算
+        ========================================= */
+        @keyframes cs-loop-scroll {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                /* ▼ ここが完全なループを作る計算式 ▼
+                トラック全体の半分（-50%）に加えて、
+                gap（24px）の半分（12px）を引くことでズレをなくす
+                */
+                transform: translateX(calc(-50% - 12px));
+            }
         }
 
     </style>
@@ -79,15 +239,46 @@
         </div>
     </header>
     <!-- ここから内容 -->
-    <section class="top-img">
-        <div class="blur-top-img"></div>
+    <section class="top-img-container">
         <img src="img/top/cafe-atmo.jpg" alt="カフェの店内" class="top-img">
     </section>
     <section class="container">
-        <h1 class="text-color">トップページ</h1>
-        <div>
-            
+        <div class="top-text-container">
+            <p class="top-heading text-color">安らぎのひと時を</p>
+            <div class="scroll-container">
+                <p class="text-color scroll-text">scroll</p>
+                <p class="text-color chevron-down">>></p>
+            </div>
         </div>
+
+        <div class="link-container">
+            <p class="link-heading">Menu</p>
+            <div class="flex link-content">
+                <div>
+                    <p class="content-text">ドドールが誇る至高の商品をぜひご覧ください。</p>
+                </div>
+                <div class="btn-container">
+                    <a href="" class="nav-link-btn"><span class="btn-pin"></span><span class="nav-link-text">メニューはこちら</span></a>
+                </div>
+            </div>
+            <div class="slide-show-container">
+                <p class="content-text text-center">Show example</p>
+                <div class="cs-loop-slider-wrapper">
+                    <div class="cs-loop-slider-track">    
+                        <div class="cs-loop-slide"><img src="img/107054010.jpg" alt="画像1"></div>
+                        <div class="cs-loop-slide"><img src="img/903553929c912f931a3a938910845d86e1881aed_xlarge.jpg" alt="画像1"></div>
+                        <div class="cs-loop-slide"><img src="img/top/cafe-food.png" alt="画像1"></div>
+                    </div>
+                </div>
+                <div class="slide-show">
+                    
+                </div>
+            </div>
+
+        </div>
+            <p class="link-heading">Commitment</p>
+            <p class="link-heading">Event</p>
+            <p class="link-heading">Guidance</p>
     </section>
 </body>
 </html>
