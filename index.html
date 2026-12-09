@@ -32,41 +32,37 @@
         }
 
         /* header関連のスタイル */
-        .header {
-            background-color: #4A3629;
+        header {
             display: flex;
             justify-content: space-between;
-            position: fixed;
-            width: 100%;
-            top: 0;
-            left: 0;
-        }
-
-        .shop-logo {
-            text-align: left;
-            font-size: larger;
-            padding: 1rem 0 1rem 1rem;
-        }
-        .header-nav {
-            display: flex;
-            gap: 30px;
             align-items: center;
-            padding-right: 1.5rem;
+            background-color: #E6DED4;
+            padding: 10px 40px;
         }
-
-        .header-link {
+        h1 {
+            margin-left: 0;
+            padding: 0;
+            font-size: 40px;
+            color: #4A3629;
+            background-color:#E6DED4 ;
+        }
+        header nav {
+            display: flex;
+            gap: 24px;
+        }
+        header nav a {
+            color: #4A3629;
             text-decoration: none;
+            font-weight: bold;
+            font-size: 16px;
         }
-
-        .header-link:hover {
-            color: bisque;
-            cursor: pointer;
-            border-bottom: 1px solid;
+        header nav a:hover {
+            color: #5F7D65;
         }
 
         /* 内容にかかわるスタイル */
         :root {
-            --header-height: 60px;
+            --header-height: 0px;
         }
         body {
             overflow: hidden;
@@ -331,17 +327,14 @@
 </head>
 <body>
     <!-- ヘッダー -->
-    <header class="header">
-        <!-- ロゴは画像でもいい -->
-        <p class="shop-logo text-color">ドドール</p>
-
-        <!-- リンクをヘッダーに並べる -->
-        <div class="header-nav">
-            <a href="menu.html" class="header-link text-color">メニュー</a>
-            <a href="store-commitment.html" class="header-link text-color">お店のこだわり</a>
-            <a href="event.html" class="header-link text-color">イベント</a>
-            <a href="store-commitment.html" class="header-link text-color">お店の案内</a>
-        </div>
+    <header>
+        <h1>ドドール</h1>
+        <nav>
+            <a href="index.html">メニュー</a>
+            <a href="store-commitment.html">お店のこだわり</a>
+            <a href="event.html">イベント</a>
+            <a href="navi.html">お店の案内</a>
+        </nav>
     </header>
     <!-- ここから内容 -->
     <section class="top-img-container">
